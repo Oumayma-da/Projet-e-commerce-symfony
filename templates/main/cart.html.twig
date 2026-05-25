@@ -1,0 +1,106 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Panier{% endblock %}
+
+{% block body %}
+
+<div class="container my-5">
+
+    <h1 class="mb-4">
+        Shopping Cart
+    </h1>
+
+    <div class="row">
+
+        <div class="col-lg-8">
+
+            <div class="card mb-3">
+
+                <div class="card-body">
+
+                    {% if cart.items is empty %}
+
+                        <div class="alert alert-info">
+                            Votre panier est vide.
+                        </div>
+
+                    {% else %}
+
+                        <div class="table-responsive">
+
+                            <table class="table align-middle">
+
+                                <thead>
+                                    <tr>
+                                        <th scope="col">Product</th>
+                                        <th scope="col">Price</th>
+                                        <th scope="col">Quantity</th>
+                                        <th scope="col">Total</th>
+                                    </tr>
+                                </thead>
+
+                                <tbody>
+
+                                    {% for item in cart.items %}
+
+                                        <tr>
+
+                                            <td>
+                                                <div class="d-flex align-items-center">
+
+                                                    <img src="{{ asset('thumbnail.png') }}"
+                                                         class="img-thumbnail me-3"
+                                                         alt="Product"
+                                                         style="width: 80px; height: 80px; object-fit: cover;">
+
+                                                    <div>
+                                                        <h6 class="mb-0">
+                                                            {{ item.product.name }}
+                                                        </h6>
+                                                    </div>
+
+                                                </div>
+                                            </td>
+
+                                            <td>
+                                                {{ item.product.price }} €
+                                            </td>
+
+                                            <td>
+                                                {{ item.quantity }}
+                                            </td>
+
+                                            <td class="fw-bold">
+                                                {{ item.product.price * item.quantity }} €
+                                            </td>
+
+                                        </tr>
+
+                                    {% endfor %}
+
+                                </tbody>
+
+                            </table>
+
+                        </div>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+            <a href="{{ path('app_home') }}"
+               class="btn btn-outline-primary">
+
+                Continue Shopping
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

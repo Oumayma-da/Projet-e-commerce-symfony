@@ -1,0 +1,76 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Produits{% endblock %}
+
+{% block body %}
+
+<div class="container my-5">
+
+    <h1 class="mb-4">
+        Produits
+    </h1>
+
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+
+        {% for product in category.products %}
+
+            <div class="col">
+
+                <div class="card h-100">
+
+                    <img src="{{ asset('mouse.png') }}"
+                         class="card-img-top"
+                         alt="Produit">
+
+                    <div class="card-body">
+
+                        <span class="badge bg-primary mb-2">
+
+                            {{ category.name }}
+
+                        </span>
+
+                        <h5 class="card-title">
+
+                            {{ product.name }}
+
+                        </h5>
+
+                        <p class="card-text fw-bold text-success">
+
+                            {{ product.price }} €
+
+                        </p>
+
+                        <a href="{{ path('app_product_details', { id: product.id }) }}"
+                           class="btn btn-outline-primary">
+
+                            Voir détails
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        {% else %}
+
+            <div class="col-12">
+
+                <div class="alert alert-info">
+
+                    Aucun produit trouvé.
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+</div>
+
+{% endblock %}

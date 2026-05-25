@@ -1,0 +1,134 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Détails Produit{% endblock %}
+
+{% block body %}
+
+<div class="container my-5">
+
+    <div class="row">
+
+        <!-- Image produit -->
+        <div class="col-md-6">
+
+            <img src="{{ asset('airbod.png') }}"
+                 class="img-fluid rounded"
+                 alt="Produit">
+
+        </div>
+
+        <!-- Informations produit -->
+        <div class="col-md-6">
+
+            <!-- Breadcrumb -->
+            <nav aria-label="breadcrumb">
+
+                <ol class="breadcrumb">
+
+                    <li class="breadcrumb-item">
+
+                        <a href="{{ path('app_home') }}"
+                           class="text-decoration-none">
+
+                            Home
+
+                        </a>
+
+                    </li>
+
+                    <li class="breadcrumb-item active">
+
+                        Product Details
+
+                    </li>
+
+                </ol>
+
+            </nav>
+
+            <!-- Catégorie -->
+            <span class="badge bg-primary mb-3">
+
+                {{ product.category.name }}
+
+            </span>
+
+            <!-- Nom produit -->
+            <h1 class="mb-3">
+
+                {{ product.name }}
+
+            </h1>
+
+            <!-- Prix -->
+            <h3 class="text-success mb-4">
+
+                {{ product.price }} €
+
+            </h3>
+
+            <!-- Description -->
+            <div class="mb-4">
+
+                <h5>Description</h5>
+
+                <p class="text-muted">
+
+                    Experience premium sound quality with our wireless product.
+                    Perfect for daily use.
+
+                </p>
+
+            </div>
+
+            <!-- Boutons -->
+            <div class="d-grid gap-2 d-md-flex">
+
+                <a href="{{ path('app_cart_add', { id: product.id }) }}"
+                   class="btn btn-primary btn-lg">
+
+                    Add to Cart
+
+                </a>
+
+                <a href="{{ path('app_home') }}"
+                   class="btn btn-outline-secondary btn-lg">
+
+                    Continue Shopping
+
+                </a>
+
+            </div>
+
+            <!-- Infos supplémentaires -->
+            <div class="mt-4 pt-4 border-top">
+
+                <ul class="list-unstyled">
+
+                    <li class="mb-2">
+                        <strong>Availability:</strong>
+
+                        <span class="text-success">
+
+                            In Stock
+
+                        </span>
+                    </li>
+
+                    <li class="mb-2">
+                        <strong>Category:</strong>
+
+                        {{ product.category.name }}
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
